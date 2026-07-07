@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>&#36138;&#39135;&#34503;</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232b7a67'/%3E%3Ccircle cx='44' cy='20' r='8' fill='%23d34c36'/%3E%3Cpath d='M14 42h24a8 8 0 0 0 0-16H24' fill='none' stroke='%23fbfcfa' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="game-panel" aria-label="&#36138;&#39135;&#34503;&#28216;&#25103;">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Snake</p>
+            <h1>&#36138;&#39135;&#34503;</h1>
+          </div>
+          <div class="stats" aria-label="&#28216;&#25103;&#20998;&#25968;">
+            <div class="stat">
+              <span>&#24471;&#20998;</span>
+              <strong id="score">0</strong>
+            </div>
+            <div class="stat">
+              <span>&#26368;&#20339;</span>
+              <strong id="best">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <canvas id="game" width="480" height="480" aria-label="&#28216;&#25103;&#26827;&#30424;"></canvas>
+          <div class="overlay" id="overlay">
+            <div class="overlay-card">
+              <p id="statusLabel">&#20934;&#22791;</p>
+              <button class="primary-action" id="startBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                <span>&#24320;&#22987;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar" aria-label="&#28216;&#25103;&#24037;&#20855;&#26639;">
+          <div class="segmented" role="group" aria-label="&#36895;&#24230;">
+            <button class="speed-btn active" type="button" data-speed="slow">&#24930;</button>
+            <button class="speed-btn" type="button" data-speed="normal">&#20013;</button>
+            <button class="speed-btn" type="button" data-speed="fast">&#24555;</button>
+          </div>
+          <div class="actions">
+            <button class="icon-btn" id="pauseBtn" type="button" title="&#26242;&#20572;" aria-label="&#26242;&#20572;">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 5h3v14H7zM14 5h3v14h-3z" />
+              </svg>
+            </button>
+            <button class="icon-btn" id="resetBtn" type="button" title="&#37325;&#26032;&#24320;&#22987;" aria-label="&#37325;&#26032;&#24320;&#22987;">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17.7 6.3A8 8 0 1 0 20 12h-2a6 6 0 1 1-1.76-4.24L13 11h8V3z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="pad" aria-label="&#26041;&#21521;&#25511;&#21046;">
+          <button class="pad-btn up" type="button" data-dir="up" aria-label="&#21521;&#19978;">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 6 5 13h5v5h4v-5h5z" />
+            </svg>
+          </button>
+          <button class="pad-btn left" type="button" data-dir="left" aria-label="&#21521;&#24038;">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 12 13 5v5h5v4h-5v5z" />
+            </svg>
+          </button>
+          <button class="pad-btn down" type="button" data-dir="down" aria-label="&#21521;&#19979;">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m12 18 7-7h-5V6h-4v5H5z" />
+            </svg>
+          </button>
+          <button class="pad-btn right" type="button" data-dir="right" aria-label="&#21521;&#21491;">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m18 12-7 7v-5H6v-4h5V5z" />
+            </svg>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
